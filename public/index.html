@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tech News">
+  <meta name="format-detection" content="telephone=no">
+  <title>Tech News</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Barra de navegación compacta (aparece al hacer scroll) -->
+  <header class="navbar glass" id="navbar">
+    <div class="navbar-inner">
+      <span class="navbar-title" id="navTitle">Hoy</span>
+      <div class="navbar-actions">
+        <button class="icon-btn desktop-only" id="refreshBtn" type="button" aria-label="Actualizar" data-icon="refresh"></button>
+        <label class="icon-btn filter-btn" id="filterBtn" aria-label="Filtrar por fuente">
+          <span data-icon="filter"></span>
+          <select id="sourceSelect" aria-label="Filtrar por fuente"></select>
+        </label>
+        <button class="icon-btn" id="markAllBtn" type="button" aria-label="Marcar todo como leído" data-icon="checkcheck"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Indicador de "desliza para actualizar" -->
+  <div class="ptr" id="ptr" aria-hidden="true">
+    <div class="spinner"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <main class="main" id="main">
+    <section class="large-header">
+      <p class="eyebrow"><span id="eyebrow"></span><span class="offline-pill" id="offlinePill" hidden>Sin conexión</span><span class="offline-pill demo-pill" id="demoPill" hidden>Ejemplo</span></p>
+      <h1 class="large-title" id="largeTitle">Hoy</h1>
+
+      <div class="search" id="searchBox">
+        <div class="search-field">
+          <span class="search-icon" data-icon="search"></span>
+          <input id="search" type="search" placeholder="Buscar" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar noticias">
+          <button class="search-clear" id="searchClear" type="button" aria-label="Borrar búsqueda" data-icon="xcircle" hidden></button>
+        </div>
+        <button class="search-cancel" id="searchCancel" type="button">Cancelar</button>
+      </div>
+
+      <div class="segmented" id="segmented" role="radiogroup" aria-label="Filtro" data-index="0">
+        <span class="seg-indicator"></span>
+        <button type="button" role="radio" aria-checked="true" data-filter="all">Todas</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="unread">No leídas</button>
+      </div>
+      <div class="active-filter" id="activeFilter" hidden>
+        <span id="sourceLabel"></span>
+        <button type="button" id="clearSource">Quitar filtro</button>
+      </div>
+    </section>
+
+    <div class="list" id="list" aria-live="polite"></div>
+    <div class="sentinel" id="sentinel"></div>
+
+    <footer class="footer-note" id="footer"></footer>
+  </main>
+
+  <!-- Barra de pestañas -->
+  <nav class="tabbar glass" id="tabbar" aria-label="Secciones">
+    <button type="button" data-tab="today"><span data-icon="newspaper"></span><span>Hoy</span></button>
+    <button type="button" data-tab="java"><span data-icon="coffee"></span><span>Java</span></button>
+    <button type="button" data-tab="linux"><span data-icon="terminal"></span><span>Linux</span></button>
+    <button type="button" data-tab="security"><span data-icon="shield"></span><span>Ciberseguridad</span></button>
+    <button type="button" data-tab="saved"><span data-icon="bookmark"></span><span>Guardados</span></button>
+  </nav>
+
+  <!-- Vista de lectura -->
+  <div class="scrim" id="scrim"></div>
+  <article class="reader" id="reader" aria-hidden="true" aria-labelledby="readerTitle" role="dialog">
+    <header class="reader-bar glass">
+      <button class="back-btn" id="readerBack" type="button"><span data-icon="chevleft"></span><span id="readerBackLabel">Hoy</span></button>
+      <div class="reader-actions">
+        <button class="icon-btn" id="readerSave" type="button" aria-label="Guardar" data-icon="bookmark"></button>
+        <button class="icon-btn" id="readerShare" type="button" aria-label="Compartir" data-icon="share"></button>
+      </div>
+    </header>
+    <div class="reader-scroll" id="readerScroll">
+      <div class="reader-content">
+        <img class="reader-hero" id="readerHero" alt="" referrerpolicy="no-referrer" decoding="async" hidden>
+        <p class="reader-kicker"><span class="cat-pill" id="readerCat"></span><span id="readerSource"></span></p>
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <p class="reader-meta" id="readerMeta"></p>
+        <div class="badges" id="readerBadges"></div>
+        <div class="reader-body" id="readerBody"></div>
+        <p class="reader-note" id="readerNote"></p>
+        <a class="primary-btn" id="readerLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span id="readerLinkLabel">Leer artículo original</span><span data-icon="arrowupright"></span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,365 @@
+{
+  "$comment": "Fuentes de noticias. category: java | linux | security | auto (medios generales: solo se guardan las noticias que tratan de Java, Linux o ciberseguridad). lang: 'es' por defecto en esta lista; las fuentes en inglés solo se usan si la traducción está activada (secreto ANTHROPIC_API_KEY), salvo las marcadas con \"always\": true. maxItems es opcional (por defecto 25). \"enabled\": false desactiva una fuente. \"onlyReleases\": true guarda solo los lanzamientos detectados.",
+  "settings": {
+    "keepDays": 10,
+    "maxItemsTotal": 1200,
+    "timeoutMs": 15000
+  },
+  "feeds": [
+    {
+      "id": "arquitecturajava",
+      "name": "Arquitectura Java",
+      "category": "java",
+      "lang": "es",
+      "url": "https://www.arquitecturajava.com/feed/"
+    },
+    {
+      "id": "danielme",
+      "name": "danielme.com",
+      "category": "java",
+      "lang": "es",
+      "url": "https://danielme.com/feed/"
+    },
+    {
+      "id": "bitix",
+      "name": "Blog Bitix",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://picodotdev.github.io/blog-bitix/index.xml"
+    },
+    {
+      "id": "adictos",
+      "name": "Adictos al Trabajo",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.adictosaltrabajo.com/feed/"
+    },
+    {
+      "id": "paradigma",
+      "name": "Paradigma Digital",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.paradigmadigital.com/feed/"
+    },
+    {
+      "id": "r-programacion",
+      "name": "r/programacion (Reddit)",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.reddit.com/r/programacion/.rss"
+    },
+    {
+      "id": "muylinux",
+      "name": "MuyLinux",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.muylinux.com/feed/"
+    },
+    {
+      "id": "linuxadictos",
+      "name": "Linux Adictos",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.linuxadictos.com/feed"
+    },
+    {
+      "id": "desdelinux",
+      "name": "DesdeLinux",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://blog.desdelinux.net/feed/"
+    },
+    {
+      "id": "ubunlog",
+      "name": "Ubunlog",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://ubunlog.com/feed/"
+    },
+    {
+      "id": "sololinux",
+      "name": "SoloLinux",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.sololinux.es/feed/"
+    },
+    {
+      "id": "replicante",
+      "name": "La mirada del replicante",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://lamiradadelreplicante.com/feed/"
+    },
+    {
+      "id": "atareao",
+      "name": "atareao",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://atareao.es/feed/"
+    },
+    {
+      "id": "r-linux-es",
+      "name": "r/linux_es (Reddit)",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.reddit.com/r/linux_es/.rss"
+    },
+    {
+      "id": "unaaldia",
+      "name": "Una al Día (Hispasec)",
+      "category": "security",
+      "lang": "es",
+      "url": "https://unaaldia.hispasec.com/feed"
+    },
+    {
+      "id": "incibe",
+      "name": "INCIBE-CERT",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed"
+    },
+    {
+      "id": "welivesecurity-es",
+      "name": "WeLiveSecurity",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.welivesecurity.com/es/rss/feed/"
+    },
+    {
+      "id": "seguinfo",
+      "name": "Segu-Info",
+      "category": "security",
+      "lang": "es",
+      "url": "https://blog.segu-info.com.ar/feeds/posts/default"
+    },
+    {
+      "id": "elladodelmal",
+      "name": "El lado del mal",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.elladodelmal.com/feeds/posts/default"
+    },
+    {
+      "id": "hackplayers",
+      "name": "Hackplayers",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.hackplayers.com/feeds/posts/default"
+    },
+    {
+      "id": "securityartwork",
+      "name": "Security Art Work",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.securityartwork.es/feed/"
+    },
+    {
+      "id": "muyseguridad",
+      "name": "MuySeguridad",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.muyseguridad.net/feed/"
+    },
+    {
+      "id": "kaspersky-es",
+      "name": "Kaspersky Daily",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.kaspersky.es/blog/feed/"
+    },
+    {
+      "id": "redeszone",
+      "name": "RedesZone",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.redeszone.net/feed/"
+    },
+    {
+      "id": "r-ciberseguridad",
+      "name": "r/ciberseguridad (Reddit)",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.reddit.com/r/ciberseguridad/.rss"
+    },
+    {
+      "id": "elpais",
+      "name": "El País Tecnología",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/tecnologia/portada"
+    },
+    {
+      "id": "elconfidencial",
+      "name": "El Confidencial Tecnología",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://rss.elconfidencial.com/tecnologia/"
+    },
+    {
+      "id": "abc",
+      "name": "ABC Tecnología",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.abc.es/rss/2.0/tecnologia/"
+    },
+    {
+      "id": "20minutos",
+      "name": "20minutos Tecnología",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.20minutos.es/rss/tecnologia/"
+    },
+    {
+      "id": "xataka",
+      "name": "Xataka",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://feeds.weblogssl.com/xataka2"
+    },
+    {
+      "id": "genbeta",
+      "name": "Genbeta",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://feeds.weblogssl.com/genbeta"
+    },
+    {
+      "id": "hipertextual",
+      "name": "Hipertextual",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://hipertextual.com/feed"
+    },
+    {
+      "id": "muycomputer",
+      "name": "MuyComputer",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.muycomputer.com/feed/"
+    },
+    {
+      "id": "meneame",
+      "name": "Menéame",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.meneame.net/rss"
+    },
+    {
+      "id": "inside-java",
+      "name": "Inside Java",
+      "category": "java",
+      "url": "https://inside.java/feed.xml"
+    },
+    {
+      "id": "oracle-java",
+      "name": "Oracle Java Blog",
+      "category": "java",
+      "url": "https://blogs.oracle.com/java/rss"
+    },
+    {
+      "id": "foojay",
+      "name": "foojay",
+      "category": "java",
+      "url": "https://foojay.io/feed/"
+    },
+    {
+      "id": "infoq-java",
+      "name": "InfoQ Java",
+      "category": "java",
+      "url": "https://feed.infoq.com/java/"
+    },
+    {
+      "id": "baeldung",
+      "name": "Baeldung",
+      "category": "java",
+      "url": "https://www.baeldung.com/feed"
+    },
+    {
+      "id": "jetbrains",
+      "name": "IntelliJ IDEA Blog",
+      "category": "java",
+      "url": "https://blog.jetbrains.com/idea/feed/"
+    },
+    {
+      "id": "spring",
+      "name": "Spring Blog",
+      "category": "java",
+      "url": "https://spring.io/blog.atom"
+    },
+    {
+      "id": "lwn",
+      "name": "LWN.net",
+      "category": "linux",
+      "url": "https://lwn.net/headlines/rss"
+    },
+    {
+      "id": "phoronix",
+      "name": "Phoronix",
+      "category": "linux",
+      "url": "https://www.phoronix.com/rss.php"
+    },
+    {
+      "id": "itsfoss",
+      "name": "It's FOSS",
+      "category": "linux",
+      "url": "https://itsfoss.com/rss/"
+    },
+    {
+      "id": "omgubuntu",
+      "name": "OMG! Ubuntu",
+      "category": "linux",
+      "url": "https://www.omgubuntu.co.uk/feed"
+    },
+    {
+      "id": "9to5linux",
+      "name": "9to5Linux",
+      "category": "linux",
+      "url": "https://9to5linux.com/feed"
+    },
+    {
+      "id": "kernel",
+      "name": "kernel.org",
+      "category": "linux",
+      "url": "https://www.kernel.org/feeds/kdist.xml",
+      "maxItems": 5,
+      "always": true,
+      "onlyReleases": true
+    },
+    {
+      "id": "thn",
+      "name": "The Hacker News",
+      "category": "security",
+      "url": "https://feeds.feedburner.com/TheHackersNews"
+    },
+    {
+      "id": "bleeping",
+      "name": "BleepingComputer",
+      "category": "security",
+      "url": "https://www.bleepingcomputer.com/feed/"
+    },
+    {
+      "id": "krebs",
+      "name": "Krebs on Security",
+      "category": "security",
+      "url": "https://krebsonsecurity.com/feed/"
+    },
+    {
+      "id": "schneier",
+      "name": "Schneier on Security",
+      "category": "security",
+      "url": "https://www.schneier.com/feed/atom/"
+    },
+    {
+      "id": "cisa",
+      "name": "CISA Advisories",
+      "category": "security",
+      "url": "https://www.cisa.gov/cybersecurity-advisories/all.xml"
+    },
+    {
+      "id": "sans-isc",
+      "name": "SANS ISC",
+      "category": "security",
+      "url": "https://isc.sans.edu/rssfeed_full.xml"
+    }
+  ]
+}

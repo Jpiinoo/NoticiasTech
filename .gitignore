@@ -1,0 +1,4 @@
+node_modules/
+public/news.json
+.DS_Store
+preview/

@@ -1,0 +1,18 @@
+{
+  "name": "noticias-tech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Noticias personales de Java, Linux y Ciberseguridad (PWA)",
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-feeds.mjs",
+    "serve": "npx --yes serve public -l 5173"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "fast-xml-parser": "^4.5.0"
+  }
+}

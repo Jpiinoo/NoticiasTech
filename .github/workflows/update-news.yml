@@ -1,0 +1,60 @@
+name: Actualizar noticias y publicar
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # cada 30 minutos (UTC). GitHub puede retrasarlo unos minutos.
+  workflow_dispatch:          # botón "Run workflow" manual
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Descargar y procesar feeds
+        env:
+          # Mezcla con el news.json ya publicado para conservar el histórico
+          PREVIOUS_NEWS_URL: ${{ steps.pages.outputs.base_url }}/news.json
+          # Traducción al español (opcional): crea el secreto ANTHROPIC_API_KEY en el repositorio
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Modelo y límite opcionales (Settings → Secrets and variables → Actions → Variables)
+          TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
+          TRANSLATE_MAX_PER_RUN: ${{ vars.TRANSLATE_MAX_PER_RUN }}
+        run: node scripts/fetch-feeds.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
