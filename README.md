@@ -50,14 +50,14 @@ Después se actualiza sola cada 30 minutos y también con cada `push` a `main`.
 
 ## Noticias en español
 
-Por defecto la app usa **solo fuentes en español** (34 en `feeds.json`):
+Por defecto la app usa **solo fuentes en español** (40 en `feeds.json`):
 
-- **Java:** Arquitectura Java, danielme.com, Blog Bitix, Adictos al Trabajo, Paradigma Digital y el foro r/programacion.
-- **Linux:** MuyLinux, Linux Adictos, DesdeLinux, Ubunlog, SoloLinux, La mirada del replicante, atareao y el foro r/linux_es.
-- **Ciberseguridad:** Una al Día (Hispasec), INCIBE-CERT, WeLiveSecurity, Segu-Info, El lado del mal, Hackplayers, Security Art Work, MuySeguridad, Kaspersky, RedesZone y el foro r/ciberseguridad.
+- **Java y programación:** Arquitectura Java, Blog Bitix, Paradigma Digital, Jarroba, Oscar Blancarte, Disco Duro de Roer y Genbeta Desarrollo.
+- **Linux:** MuyLinux, Linux Adictos, DesdeLinux, Ubunlog, SoloLinux, La mirada del replicante, atareao, Xataka Linux y Genbeta Linux.
+- **Ciberseguridad:** Una al Día (Hispasec), INCIBE-CERT, WeLiveSecurity, Segu-Info, El lado del mal, Hackplayers, Security Art Work, MuySeguridad, Kaspersky, RedesZone, DragonJAR, Ciberseguridad.blog, el blog de INCIBE-CERT, Xataka Ciberseguridad y Genbeta Seguridad.
 - **Periódicos y medios generales:** El País, El Confidencial, ABC, 20minutos, Xataka, Genbeta, Hipertextual, MuyComputer y Menéame.
 
-Las fuentes con `"category": "auto"` (periódicos, foros y medios generales) pasan por un filtro de palabras clave. Solo se guardan las noticias que tratan de Java, Linux o ciberseguridad, y cada una va a su pestaña. El resto se descarta.
+Las fuentes con `"category": "auto"` (periódicos, medios generales y blogs que mezclan temas) pasan por un filtro de palabras clave. Solo se guardan las noticias que tratan de Java, Linux o ciberseguridad, y cada una va a su pestaña. El resto se descarta.
 
 Las fuentes en inglés (Inside Java, Phoronix, The Hacker News…) siguen en `feeds.json`, pero **solo se usan si activas la traducción**. La excepción es kernel.org (`"always": true`), del que solo se muestran las versiones principales del kernel.
 

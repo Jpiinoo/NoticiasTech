@@ -14,13 +14,6 @@
       "url": "https://www.arquitecturajava.com/feed/"
     },
     {
-      "id": "danielme",
-      "name": "danielme.com",
-      "category": "java",
-      "lang": "es",
-      "url": "https://danielme.com/feed/"
-    },
-    {
       "id": "bitix",
       "name": "Blog Bitix",
       "category": "auto",
@@ -28,25 +21,11 @@
       "url": "https://picodotdev.github.io/blog-bitix/index.xml"
     },
     {
-      "id": "adictos",
-      "name": "Adictos al Trabajo",
-      "category": "auto",
-      "lang": "es",
-      "url": "https://www.adictosaltrabajo.com/feed/"
-    },
-    {
       "id": "paradigma",
       "name": "Paradigma Digital",
       "category": "auto",
       "lang": "es",
       "url": "https://www.paradigmadigital.com/feed/"
-    },
-    {
-      "id": "r-programacion",
-      "name": "r/programacion (Reddit)",
-      "category": "auto",
-      "lang": "es",
-      "url": "https://www.reddit.com/r/programacion/.rss"
     },
     {
       "id": "muylinux",
@@ -96,13 +75,6 @@
       "category": "auto",
       "lang": "es",
       "url": "https://atareao.es/feed/"
-    },
-    {
-      "id": "r-linux-es",
-      "name": "r/linux_es (Reddit)",
-      "category": "linux",
-      "lang": "es",
-      "url": "https://www.reddit.com/r/linux_es/.rss"
     },
     {
       "id": "unaaldia",
@@ -173,13 +145,6 @@
       "category": "auto",
       "lang": "es",
       "url": "https://www.redeszone.net/feed/"
-    },
-    {
-      "id": "r-ciberseguridad",
-      "name": "r/ciberseguridad (Reddit)",
-      "category": "security",
-      "lang": "es",
-      "url": "https://www.reddit.com/r/ciberseguridad/.rss"
     },
     {
       "id": "elpais",
@@ -360,6 +325,83 @@
       "name": "SANS ISC",
       "category": "security",
       "url": "https://isc.sans.edu/rssfeed_full.xml"
+    },
+    {
+      "id": "jarroba",
+      "name": "Jarroba",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://jarroba.com/feed/"
+    },
+    {
+      "id": "oscarblancarte",
+      "name": "Oscar Blancarte",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.oscarblancarteblog.com/feed/"
+    },
+    {
+      "id": "discoduroderoer",
+      "name": "Disco Duro de Roer",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.discoduroderoer.es/feed/"
+    },
+    {
+      "id": "genbeta-dev",
+      "name": "Genbeta Desarrollo",
+      "category": "auto",
+      "lang": "es",
+      "url": "https://www.genbeta.com/categoria/desarrollo/rss2.xml"
+    },
+    {
+      "id": "xataka-linux",
+      "name": "Xataka Linux",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.xataka.com/tag/linux/rss2.xml"
+    },
+    {
+      "id": "genbeta-linux",
+      "name": "Genbeta Linux",
+      "category": "linux",
+      "lang": "es",
+      "url": "https://www.genbeta.com/tag/linux/rss2.xml"
+    },
+    {
+      "id": "genbeta-seg",
+      "name": "Genbeta Seguridad",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.genbeta.com/tag/seguridad/rss2.xml"
+    },
+    {
+      "id": "xataka-seg",
+      "name": "Xataka Ciberseguridad",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.xataka.com/tag/ciberseguridad/rss2.xml"
+    },
+    {
+      "id": "ciberseguridad-blog",
+      "name": "Ciberseguridad.blog",
+      "category": "security",
+      "lang": "es",
+      "url": "https://ciberseguridad.blog/rss/"
+    },
+    {
+      "id": "dragonjar",
+      "name": "DragonJAR",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.dragonjar.org/feed"
+    },
+    {
+      "id": "incibe-blog",
+      "name": "INCIBE-CERT Blog",
+      "category": "security",
+      "lang": "es",
+      "url": "https://www.incibe.es/incibe-cert/blog/feed"
     }
   ]
 }
