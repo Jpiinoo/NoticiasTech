@@ -5,10 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - shell: bash {0}
+        run: |
           UA=$(node -e "const s=require('fs').readFileSync('scripts/fetch-feeds.mjs','utf8');console.log(s.match(/const USER_AGENT\s*=\s*['\`\"]([^'\`\"]+)/)[1])")
           while read -r u; do
-            out=$(curl -sL -m 20 -A "$UA" -o /tmp/b -w '%{http_code} %{content_type} %{url_effective}' "$u")
-            items=$(grep -o -E '<item[ >]|<entry[ >]' /tmp/b | wc -l)
+            out=$(curl -sL -m 20 -A "$UA" -o /tmp/b -w "%{http_code} %{content_type} %{url_effective}" "$u" || true)
+            items=$(grep -o -E '<item[ >]|<entry[ >]' /tmp/b | wc -l || true)
             echo "### $u -> $out items=$items head=$(head -c 120 /tmp/b | tr '\n' ' ')"
           done < probe/urls.txt
