@@ -1,5 +1,5 @@
-/* Service worker: app shell offline + news.json "network-first" + caché de imágenes limitada. */
-const VERSION = 'v2';
+/* Service worker: app y news.json "network-first" (copia guardada solo sin conexión) + caché de imágenes limitada. */
+const VERSION = 'v3';
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'data';
 const IMG_CACHE = 'img';
@@ -16,7 +16,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -36,9 +36,9 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.endsWith('/news.json')) {
       event.respondWith(networkFirst(req));
     } else if (req.mode === 'navigate') {
-      event.respondWith(staleWhileRevalidate(req, 'index.html'));
+      event.respondWith(shellNetworkFirst(req, 'index.html'));
     } else {
-      event.respondWith(staleWhileRevalidate(req));
+      event.respondWith(shellNetworkFirst(req));
     }
     return;
   }
@@ -62,16 +62,21 @@ async function networkFirst(req) {
   }
 }
 
-async function staleWhileRevalidate(req, fallback) {
+// La app se pide siempre a la red (revalidando la caché HTTP) para que los cambios
+// se vean al momento; la copia guardada solo se usa sin conexión o si la red tarda.
+async function shellNetworkFirst(req, fallback) {
   const cache = await caches.open(SHELL_CACHE);
-  const cached = await cache.match(req, { ignoreSearch: true }) || (fallback && await cache.match(fallback));
-  const network = fetch(req)
-    .then((res) => {
-      if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+  try {
+    const res = await fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', signal: AbortSignal.timeout(4000) });
+    if (res.ok && res.type === 'basic') {
+      await cache.put(req.mode === 'navigate' && fallback ? fallback : req, res.clone());
       return res;
-    })
-    .catch(() => null);
-  return cached || (await network) || new Response('Sin conexión', { status: 503 });
+    }
+    throw new Error(`HTTP ${res.status}`);
+  } catch {
+    const cached = await cache.match(req, { ignoreSearch: true }) || (fallback && await cache.match(fallback));
+    return cached || new Response('Sin conexión', { status: 503 });
+  }
 }
 
 async function cacheFirstImage(req) {
