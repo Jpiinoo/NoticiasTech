@@ -1,0 +1,17 @@
+name: probe (temporal)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          UA='Mozilla/5.0 (compatible; NoticiasTech/1.0; +https://github.com/)'
+          while read -r u; do
+            rm -f /tmp/b
+            out=$(curl -sL -m 20 -A "$UA" -o /tmp/b -w "%{http_code} %{content_type} %{url_effective}" "$u" || echo "fail")
+            items=$(grep -o -E '<item[ >]|<entry[ >]' /tmp/b 2>/dev/null | wc -l)
+            title=$(grep -o -m1 -E '<title[^>]*>[^<]{0,80}' /tmp/b 2>/dev/null | head -1)
+            echo "### $u -> $out items=$items $title"
+          done < probe/urls.txt
