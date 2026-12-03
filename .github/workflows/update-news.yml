@@ -40,6 +40,10 @@ jobs:
           PREVIOUS_NEWS_URL: ${{ steps.pages.outputs.base_url }}/news.json
           # Traducción al español (opcional): crea el secreto ANTHROPIC_API_KEY en el repositorio
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Reddit (opcional): app propia en https://www.reddit.com/prefs/apps (tipo "script")
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ vars.REDDIT_USERNAME }}
           # Modelo y límite opcionales (Settings → Secrets and variables → Actions → Variables)
           TRANSLATE_MODEL: ${{ vars.TRANSLATE_MODEL }}
           TRANSLATE_MAX_PER_RUN: ${{ vars.TRANSLATE_MAX_PER_RUN }}

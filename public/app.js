@@ -216,9 +216,11 @@
     const terms = q ? q.split(/\s+/) : [];
     return items.filter((i) => {
       if (state.filter === 'unread' && isRead(i.id)) return false;
+      if (state.filter === 'learn' && !i.learn) return false;
+      if (state.filter === 'talk' && i.kind !== 'discussion') return false;
       if (state.source && i.sourceId !== state.source) return false;
       if (terms.length) {
-        const hay = norm(`${i.title} ${i.originalTitle ?? ''} ${i.summary} ${i.source} ${(i.cves || []).join(' ')} ${i.release ? 'lanzamiento release' : ''} ${i.alert ? 'alerta' : ''}`);
+        const hay = norm(`${i.title} ${i.originalTitle ?? ''} ${i.summary} ${i.source} ${(i.cves || []).join(' ')} ${i.release ? 'lanzamiento release' : ''} ${i.alert ? 'alerta' : ''} ${i.learn ? 'aprender tutorial guia' : ''} ${i.kind === 'discussion' ? 'reddit foro' : ''} ${i.flair ?? ''}`);
         return terms.every((t) => hay.includes(t));
       }
       return true;
@@ -236,6 +238,28 @@
     }
     if (item.release) return el('span', { class: 'flag flag-release', text: `Nueva versión${RELEASE_LABEL[item.release] ? ' · ' + RELEASE_LABEL[item.release] : ''}` });
     return null;
+  }
+
+  const nf = new Intl.NumberFormat('es-ES', { notation: 'compact', maximumFractionDigits: 1 });
+
+  function readLabel(item) {
+    return item.readMin ? `${item.readMin}${item.readMore ? '+' : ''} min de lectura` : null;
+  }
+
+  function footFor(item) {
+    const parts = [];
+    if (item.kind === 'discussion') {
+      parts.push(el('span', { class: 'score', text: `▲ ${nf.format(item.score ?? 0)}` }));
+      parts.push(el('span', { text: `${nf.format(item.comments ?? 0)} comentarios` }));
+      if (item.flair) parts.push(el('span', { class: 'flair', text: item.flair }));
+    } else if (readLabel(item)) {
+      parts.push(el('span', { text: readLabel(item) }));
+    }
+    if (item.learn) parts.push(el('span', { class: 'learn', text: 'Para aprender' }));
+    if (!parts.length) return null;
+    const foot = el('div', { class: 'row-foot' });
+    parts.forEach((p, n) => { if (n) foot.append(el('span', { class: 'sep', text: '·' })); foot.append(p); });
+    return foot;
   }
 
   function rowFor(item, featured = false) {
@@ -256,11 +280,13 @@
         el('div', { class: 'row-meta' },
           showCat ? el('span', { class: 'dot', title: CAT_LABEL[item.category] }) : null,
           el('span', { class: 'source', text: item.source }),
+          item.lang !== 'es' && !item.translated ? el('span', { class: 'lang', text: 'EN', title: 'En inglés' }) : null,
           el('time', { datetime: item.date, text: ago(item.date) }),
         ),
         flag ? el('div', { class: 'row-flag' }, flag) : null,
         el('h2', { class: 'row-title', text: item.title }),
         item.summary ? el('p', { class: 'row-summary', text: item.summary }) : null,
+        footFor(item),
       ),
       featured ? null : thumb,
     );
@@ -301,6 +327,10 @@
       ic = 'bookmark'; title = 'Sin guardados'; text = 'Toca el marcador de una noticia para leerla más tarde.';
     } else if (state.query) {
       ic = 'search'; title = 'Sin resultados'; text = `No hay coincidencias para «${state.query.trim()}».`;
+    } else if (state.filter === 'learn') {
+      ic = 'inbox'; title = 'Nada para aprender aquí'; text = 'Aquí salen tutoriales, guías y explicaciones. Prueba en otra sección.';
+    } else if (state.filter === 'talk') {
+      ic = 'inbox'; title = 'Sin conversaciones'; text = 'Aquí salen los hilos de Reddit más votados.';
     } else if (state.filter === 'unread') {
       ic = 'checkcheck'; title = 'Todo leído'; text = 'Estás al día en esta sección.';
     } else if (state.offline && !state.items.length) {
@@ -467,6 +497,7 @@
     const buttons = [...seg.querySelectorAll('button')];
     buttons.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
     seg.dataset.index = String(buttons.indexOf(b));
+    seg.style.setProperty('--i', String(buttons.indexOf(b)));
     state.filter = b.dataset.filter;
     render({ keepScroll: true });
   });
@@ -568,6 +599,8 @@
     $('readerTitle').textContent = item.title;
     const meta = [fmtFull.format(new Date(item.date))];
     if (item.author) meta.push(item.author);
+    if (item.kind === 'discussion') meta.push(`▲ ${nf.format(item.score ?? 0)} · ${nf.format(item.comments ?? 0)} comentarios`);
+    else if (readLabel(item)) meta.push(readLabel(item));
     $('readerMeta').textContent = meta.join(' · ');
     $('readerBadges').replaceWith(Object.assign(badgesFor(item), { id: 'readerBadges' }));
 
@@ -585,8 +618,16 @@
     const link = safeUrl(item.url);
     const a = $('readerLink');
     a.href = link ?? '#';
-    $('readerLinkLabel').textContent = `Leer en ${item.source}`;
-    $('readerNote').textContent = item.translated
+    const discussion = item.kind === 'discussion';
+    $('readerLinkLabel').textContent = discussion ? 'Ver conversación en Reddit' : `Leer en ${item.source}`;
+    const ext = discussion ? safeUrl(item.link) : null;
+    const extA = $('readerExternal');
+    extA.hidden = !ext;
+    extA.href = ext ?? '#';
+    if (ext) { try { $('readerExternalLabel').textContent = `Abrir ${new URL(ext).hostname.replace(/^www\./, '')}`; } catch { /* url ya validada */ } }
+    $('readerNote').textContent = discussion
+      ? `Publicación de ${item.source}${item.lang !== 'es' ? ' (en inglés)' : ''}. Lo interesante suele estar en los comentarios: ábrela en Reddit para leerlos.`
+      : item.translated
       ? `Traducción automática del inglés. Título original: «${item.originalTitle}». El artículo completo está en la web original.`
       : 'Vista previa del feed. El artículo completo está en la web original.';
     syncReaderSave();

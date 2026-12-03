@@ -1,5 +1,5 @@
 /* Service worker: app shell offline + news.json "network-first" + caché de imágenes limitada. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'data';
 const IMG_CACHE = 'img';

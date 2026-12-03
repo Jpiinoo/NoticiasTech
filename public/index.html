@@ -58,6 +58,8 @@
       <div class="segmented" id="segmented" role="radiogroup" aria-label="Filtro" data-index="0">
         <span class="seg-indicator"></span>
         <button type="button" role="radio" aria-checked="true" data-filter="all">Todas</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="learn">Aprender</button>
+        <button type="button" role="radio" aria-checked="false" data-filter="talk">Foros</button>
         <button type="button" role="radio" aria-checked="false" data-filter="unread">No leídas</button>
       </div>
       <div class="active-filter" id="activeFilter" hidden>
@@ -100,6 +102,9 @@
         <div class="badges" id="readerBadges"></div>
         <div class="reader-body" id="readerBody"></div>
         <p class="reader-note" id="readerNote"></p>
+        <a class="secondary-btn" id="readerExternal" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          <span id="readerExternalLabel">Abrir el enlace</span><span data-icon="arrowupright"></span>
+        </a>
         <a class="primary-btn" id="readerLink" href="#" target="_blank" rel="noopener noreferrer">
           <span id="readerLinkLabel">Leer artículo original</span><span data-icon="arrowupright"></span>
         </a>

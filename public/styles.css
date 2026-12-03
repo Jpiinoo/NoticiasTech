@@ -251,21 +251,22 @@ svg.i {
 
 /* control segmentado */
 .segmented {
+  --n: 4; --i: 0;
   position: relative;
-  display: grid; grid-template-columns: repeat(2, 1fr);
+  display: grid; grid-template-columns: repeat(var(--n), 1fr);
   height: 32px; padding: 2px;
   border-radius: 9px;
   background: var(--fill);
 }
 .seg-indicator {
   position: absolute; top: 2px; bottom: 2px; left: 2px;
-  width: calc((100% - 4px) / 2);
+  width: calc((100% - 4px) / var(--n));
+  transform: translateX(calc(100% * var(--i)));
   border-radius: 7px;
   background: var(--seg-thumb);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
   transition: transform 0.3s var(--spring);
 }
-.segmented[data-index="1"] .seg-indicator { transform: translateX(100%); }
 .segmented button {
   position: relative; z-index: 1;
   font-size: 13px; font-weight: 500;
@@ -321,6 +322,20 @@ svg.i {
 .row-meta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; }
 .row-meta .source { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .row-meta time { margin-left: auto; padding-left: 8px; flex: none; }
+.row-meta .lang {
+  flex: none; padding: 0 4px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0.02em;
+  color: var(--label-2); background: var(--fill);
+}
+.row-foot {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  margin-top: 5px;
+  font-size: 12px; color: var(--label-2);
+}
+.row-foot .sep { color: var(--label-3); }
+.row-foot .score { font-weight: 600; color: #FF4500; }
+.row-foot .learn { font-weight: 600; color: var(--tint); }
+.row-foot .flair { max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .flag { font-size: 13px; font-weight: 600; }
 .row-flag { margin: 1px 0 2px; line-height: 1.2; }
@@ -526,6 +541,15 @@ svg.i {
 }
 .primary-btn svg.i { width: 18px; height: 18px; stroke-width: 2.2; }
 .primary-btn:active { opacity: 0.7; }
+.secondary-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 50px; margin-bottom: 10px; border-radius: 12px;
+  background: var(--fill); color: var(--tint);
+  font-size: 17px; font-weight: 600; text-decoration: none;
+}
+.secondary-btn[hidden] { display: none; }
+.secondary-btn svg.i { width: 18px; height: 18px; stroke-width: 2.2; }
+.secondary-btn:active { opacity: 0.7; }
 
 /* ------------------------------------------------------------------ aviso */
 

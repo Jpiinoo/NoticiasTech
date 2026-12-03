@@ -185,6 +185,21 @@ function classify(text) {
   for (const [cat, re] of AUTO_CATEGORIES) if (re.test(text)) return cat;
   return null;
 }
+// Artículos para aprender: tutoriales, guías, explicaciones (español e inglés)
+const LEARN_RE = /\b(tutorial(?:es)?|gu[ií]as?|c[oó]mo (?:hacer|crear|usar|configurar|instalar|funciona|programar|empezar|proteger)|aprend(?:e|er|iendo)|introducci[oó]n|paso a paso|desde cero|qu[eé] es|explicad[oa]s?|explicaci[oó]n|buenas pr[aá]cticas|patr(?:[oó]n|ones) de dise[nñ]o|ejemplos? pr[aá]cticos?|curso|primeros pasos|trucos|consejos|entendiendo|todo lo que (?:debes|necesitas) saber|how to|how does|guide|explained|explainer|introduction|intro to|beginners?|learn(?:ing)?|deep[- ]dive|best practices|understanding|what is|tips|walkthrough|cheat ?sheet|step[- ]by[- ]step|from scratch|under the hood|lessons learned|eli5)\b/i;
+
+function isLearn(title, summary = '') {
+  return LEARN_RE.test(title) || LEARN_RE.test(summary.slice(0, 200));
+}
+
+// Minutos de lectura del texto disponible; "+" si el texto se recortó
+function readingTime(content) {
+  const words = (content ?? []).join(' ').split(/\s+/).filter(Boolean).length;
+  if (words < 180) return null;
+  const chars = (content ?? []).reduce((n, p) => n + p.length, 0);
+  return { min: Math.max(1, Math.round(words / 200)), more: chars >= CONTENT_LEN * 0.95 };
+}
+
 const CVE_RE = /\bCVE-\d{4}-\d{4,}\b/gi;
 const PRERELEASE_RE = /(?:-|\s)(?:M\d+|RC\d+|rc\d+|SNAPSHOT|early[- ]access|preview|beta)\b/i;
 
@@ -301,7 +316,128 @@ function normalizeEntry(raw, kind, feed) {
   }
   const release = detectRelease(feed, title, summarySource);
   if (release) item.release = release;
+  if (feed.learn || isLearn(title, summarySource)) item.learn = true;
+  const rt = readingTime(content);
+  if (rt) Object.assign(item, { readMin: rt.min, readMore: rt.more || undefined });
   return item;
+}
+
+// ---------------------------------------------------------------- Reddit (API oficial)
+//
+// Reddit bloquea las peticiones anónimas desde servidores como los de GitHub,
+// así que se usa su API oficial con una app propia (gratis para uso personal):
+// secretos REDDIT_CLIENT_ID y REDDIT_CLIENT_SECRET, y opcionalmente REDDIT_USERNAME.
+
+const REDDIT_ENABLED = Boolean(process.env.REDDIT_CLIENT_ID && process.env.REDDIT_CLIENT_SECRET);
+const REDDIT_UA = `github-actions:noticiastech:1.0 (by /u/${process.env.REDDIT_USERNAME || 'noticiastech'})`;
+let redditToken;
+
+function getRedditToken() {
+  redditToken ??= (async () => {
+    const auth = Buffer.from(`${process.env.REDDIT_CLIENT_ID}:${process.env.REDDIT_CLIENT_SECRET}`).toString('base64');
+    const res = await fetch('https://www.reddit.com/api/v1/access_token', {
+      method: 'POST',
+      headers: { Authorization: `Basic ${auth}`, 'User-Agent': REDDIT_UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=client_credentials',
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`Reddit no ha dado acceso (HTTP ${res.status}). Revisa REDDIT_CLIENT_ID y REDDIT_CLIENT_SECRET`);
+    const data = await res.json();
+    if (!data.access_token) throw new Error(`Reddit no ha dado acceso: ${data.error ?? 'respuesta sin token'}`);
+    return data.access_token;
+  })();
+  return redditToken;
+}
+
+// Markdown de Reddit → párrafos de texto plano
+function markdownToParagraphs(md) {
+  return (md ?? '')
+    .replace(/```[\s\S]*?```/g, (m) => m.replace(/```\w*/g, '').trim())
+    .replace(/\n[ \t]*(?:[-*+]|\d+[.)])[ \t]+/g, (m) => `\n\n${m.trim()} `) // cada punto de una lista, en su línea
+    .split(/\n\s*\n/)
+    .map((p) => p
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/^#{1,6}\s*/gm, '')
+      .replace(/^>\s?/gm, '')
+      .replace(/^\s*[-*+]\s+/gm, '• ')
+      .replace(/(\*\*|__|~~)(.+?)\1/g, '$2')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/&nbsp;|&#x200B;/g, ' ')
+      .replace(/[ \t]+/g, ' ')
+      .replace(/\s*\n\s*/g, ' ')
+      .trim())
+    .filter((p) => p && !/^(?:edit|update|editado)\s*:?\s*$/i.test(p));
+}
+
+async function processReddit(feed, settings) {
+  const token = await getRedditToken();
+  const sub = encodeURIComponent(feed.subreddit);
+  const period = feed.period ?? 'day';
+  const res = await fetch(`https://oauth.reddit.com/r/${sub}/top?t=${period}&limit=50&raw_json=1`, {
+    headers: { Authorization: `Bearer ${token}`, 'User-Agent': REDDIT_UA },
+    signal: AbortSignal.timeout(settings.timeoutMs),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const data = await res.json();
+  const posts = (data?.data?.children ?? []).map((c) => c.data).filter(Boolean);
+  const minScore = feed.minScore ?? 10;
+  const items = [];
+  for (const p of posts) {
+    if (p.stickied || p.over_18 || p.removed_by_category || p.score < minScore) continue;
+    const title = cleanTitle(p.title);
+    const url = safeHttpUrl(`https://www.reddit.com${p.permalink}`);
+    if (!title || !url) continue;
+
+    const content = [];
+    let total = 0;
+    for (const para of markdownToParagraphs(p.selftext)) {
+      if (total >= CONTENT_LEN) break;
+      const chunk = truncate(para, CONTENT_LEN - total + 1);
+      content.push(chunk);
+      total += chunk.length;
+    }
+    const external = !p.is_self ? safeHttpUrl(p.url_overridden_by_dest || p.url) : null;
+    const externalLink = external && !/^https:\/\/(?:www\.|old\.|i\.|v\.)?redd(?:it\.com|\.it)\//.test(external) ? external : null;
+    const summaryText = content.join(' ') || (externalLink ? `Enlace a ${new URL(externalLink).hostname.replace(/^www\./, '')}` : '');
+
+    const category = feed.category === 'auto' ? classify(`${title} ${summaryText.slice(0, 400)}`) : feed.category;
+    if (!category) continue;
+
+    let image = null;
+    const prev = p.preview?.images?.[0];
+    const res2 = prev?.resolutions?.filter((r) => r.width >= 320)?.[0] ?? prev?.source;
+    if (res2?.url) image = safeHttpUrl(res2.url);
+    if (!image && /^https:\/\//.test(p.thumbnail ?? '')) image = safeHttpUrl(p.thumbnail);
+
+    const item = {
+      id: hash(normalizeUrl(url)),
+      title,
+      summary: truncate(summaryText.replace(/\s+/g, ' '), SUMMARY_LEN),
+      content,
+      url,
+      source: feed.name,
+      sourceId: feed.id,
+      category,
+      lang: feed.lang ?? 'en',
+      date: new Date(p.created_utc * 1000).toISOString(),
+      image,
+      imageChecked: true,
+      author: p.author && p.author !== '[deleted]' ? `u/${p.author}` : null,
+      kind: 'discussion',
+      score: p.score,
+      comments: p.num_comments,
+    };
+    if (externalLink) item.link = externalLink;
+    if (p.link_flair_text) item.flair = truncate(cleanTitle(p.link_flair_text), 30);
+    if (category === 'security' && ALERT_RE.test(`${title} ${summaryText}`)) item.alert = true;
+    if (feed.learn || isLearn(title, summaryText)) item.learn = true;
+    const rt = readingTime(content);
+    if (rt) Object.assign(item, { readMin: rt.min, readMore: rt.more || undefined });
+    items.push(item);
+    if (items.length >= (feed.maxItems ?? 8)) break;
+  }
+  return items;
 }
 
 // ---------------------------------------------------------------- red
@@ -329,6 +465,7 @@ async function fetchText(url, timeoutMs, attempts = 2) {
 }
 
 async function processFeed(feed, settings) {
+  if (feed.type === 'reddit') return processReddit(feed, settings);
   const xml = await fetchText(feed.url, settings.timeoutMs);
   const doc = parser.parse(xml);
   const { kind, entries } = extractEntries(doc);
@@ -418,12 +555,16 @@ async function main() {
   const config = JSON.parse(await readFile(CONFIG_PATH, 'utf8'));
   const settings = { keepDays: 14, maxItemsTotal: 600, timeoutMs: 15000, ...(config.settings ?? {}) };
   const translating = Boolean(process.env.ANTHROPIC_API_KEY);
+  let redditSkipped = 0;
   const feeds = (config.feeds ?? []).filter((f) => {
+    if (f.type === 'reddit' && !REDDIT_ENABLED) { redditSkipped++; return false; }
     if (!translating && (f.lang ?? 'en') !== 'es' && !f.always) return false; // fuentes en inglés: solo con traducción
-    const ok = f.id && f.name && f.url && VALID_CATEGORIES.has(f.category) && f.enabled !== false;
+    const ok = f.id && f.name && (f.url || (f.type === 'reddit' && f.subreddit)) && VALID_CATEGORIES.has(f.category) && f.enabled !== false;
     if (!ok && f.enabled !== false) console.warn(`⚠︎ Feed ignorado (config incompleta): ${JSON.stringify(f)}`);
     return ok;
   });
+
+  if (redditSkipped) console.log(`ⓘ Reddit desactivado (${redditSkipped} subreddits): faltan los secretos REDDIT_CLIENT_ID y REDDIT_CLIENT_SECRET.`);
 
   const now = new Date();
   const status = [];
@@ -468,7 +609,13 @@ async function main() {
     ...fresh,
     ...previous.filter((p) => feedById.has(p.sourceId)).map((p) => {
       const feed = feedById.get(p.sourceId);
-      return { ...p, source: feed.name, category: feed.category === 'auto' ? p.category : feed.category, lang: p.lang ?? feed.lang ?? 'en' };
+      const out = { ...p, source: feed.name, category: feed.category === 'auto' ? p.category : feed.category, lang: p.lang ?? feed.lang ?? 'en' };
+      if (out.learn === undefined && (feed.learn || isLearn(out.originalTitle ?? out.title, out.summary ?? ''))) out.learn = true;
+      if (out.readMin === undefined) {
+        const rt = readingTime(out.content);
+        if (rt) Object.assign(out, { readMin: rt.min, readMore: rt.more || undefined });
+      }
+      return out;
     }),
   ];
 
@@ -505,7 +652,9 @@ async function main() {
   const alerts = items.filter((i) => i.alert).length;
   const releases = items.filter((i) => i.release).length;
   const es = items.filter((i) => i.lang === 'es' || i.translated).length;
-  console.log(`\n→ news.json: ${items.length} noticias (${es} en español) · ${ok}/${status.length} fuentes OK · ${alerts} alertas · ${releases} lanzamientos`);
+  const learn = items.filter((i) => i.learn).length;
+  const talks = items.filter((i) => i.kind === 'discussion').length;
+  console.log(`\n→ news.json: ${items.length} noticias (${es} en español) · ${ok}/${status.length} fuentes OK · ${alerts} alertas · ${releases} lanzamientos · ${learn} para aprender · ${talks} de Reddit`);
 }
 
 main().catch((err) => {

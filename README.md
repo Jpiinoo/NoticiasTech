@@ -78,6 +78,23 @@ Si quieres añadir también las fuentes en inglés traducidas al español, puede
 
 Para cambiar el modelo, crea una **variable** (no un secreto) llamada `TRANSLATE_MODEL` en **Settings → Secrets and variables → Actions → Variables**. `TRANSLATE_MAX_PER_RUN` (120 por defecto) limita cuántas noticias se traducen en cada ejecución. Las que no entren se traducen en la siguiente.
 
+### Para aprender
+
+Cada noticia lleva su tiempo de lectura y, si es un tutorial, una guía o una explicación, la marca **Para aprender**. El filtro *Aprender* muestra solo esas. Se detectan por el título (tutorial, guía, cómo…, qué es, paso a paso, deep dive, explained…). Además, las fuentes con `"learn": true` en `feeds.json` cuentan siempre como para aprender. Son blogs que casi solo publican tutoriales, como Arquitectura Java, Jarroba o Bitix.
+
+### Reddit (opcional)
+
+Reddit bloquea las lecturas anónimas desde los servidores de GitHub, así que se usa su **API oficial**, que es gratis para uso personal. Para activarla:
+
+1. Con tu cuenta de Reddit, entra en https://www.reddit.com/prefs/apps y pulsa **create another app…**.
+2. Ponle un nombre (`noticiastech`), elige **script** y en *redirect uri* pon `http://localhost:8080`. Pulsa **create app**.
+3. Copia el **client ID** (el texto debajo de "personal use script") y el **secret**.
+4. En GitHub: **Settings → Secrets and variables → Actions**.
+   - En **Secrets**, crea `REDDIT_CLIENT_ID` y `REDDIT_CLIENT_SECRET`.
+   - Si quieres, en **Variables** crea `REDDIT_USERNAME` con tu usuario de Reddit. Reddit pide identificar quién usa la API.
+
+Sin esos secretos, los subreddits se ignoran y el resto sigue funcionando. Se leen los hilos más votados del día (de la semana en los subreddits en español), con un mínimo de votos por subreddit (`minScore`). Los subreddits en inglés se muestran aunque no actives la traducción, con la etiqueta **EN**.
+
 ## Instalar en el iPhone
 
 1. Abre la URL en **Safari** (en iOS 16.4 o superior también funciona desde otros navegadores).
@@ -92,7 +109,7 @@ Para cambiar el modelo, crea una **variable** (no un secreto) llamada `TRANSLATE
 | Tocar la pestaña activa | Volver arriba |
 | Deslizar hacia abajo | Actualizar |
 | Buscar | Filtra por título, resumen, fuente o CVE (ignora tildes) |
-| Control segmentado | Todas / No leídas |
+| Control segmentado | Todas / Aprender (tutoriales, guías y explicaciones) / Foros (hilos de Reddit) / No leídas |
 | Icono de filtro (arriba) | Filtrar por una fuente concreta (abre el selector nativo de iOS) |
 | ✓✓ (arriba a la derecha) | Marcar como leídas todas las noticias visibles |
 | Marcador (dentro de la noticia) | Guardar o quitar de Guardados |

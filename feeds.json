@@ -11,21 +11,24 @@
       "name": "Arquitectura Java",
       "category": "java",
       "lang": "es",
-      "url": "https://www.arquitecturajava.com/feed/"
+      "url": "https://www.arquitecturajava.com/feed/",
+      "learn": true
     },
     {
       "id": "bitix",
       "name": "Blog Bitix",
       "category": "auto",
       "lang": "es",
-      "url": "https://picodotdev.github.io/blog-bitix/index.xml"
+      "url": "https://picodotdev.github.io/blog-bitix/index.xml",
+      "learn": true
     },
     {
       "id": "paradigma",
       "name": "Paradigma Digital",
       "category": "auto",
       "lang": "es",
-      "url": "https://www.paradigmadigital.com/feed/"
+      "url": "https://www.paradigmadigital.com/feed/",
+      "learn": true
     },
     {
       "id": "muylinux",
@@ -74,7 +77,8 @@
       "name": "atareao",
       "category": "auto",
       "lang": "es",
-      "url": "https://atareao.es/feed/"
+      "url": "https://atareao.es/feed/",
+      "learn": true
     },
     {
       "id": "unaaldia",
@@ -123,7 +127,8 @@
       "name": "Security Art Work",
       "category": "security",
       "lang": "es",
-      "url": "https://www.securityartwork.es/feed/"
+      "url": "https://www.securityartwork.es/feed/",
+      "learn": true
     },
     {
       "id": "muyseguridad",
@@ -331,21 +336,24 @@
       "name": "Jarroba",
       "category": "auto",
       "lang": "es",
-      "url": "https://jarroba.com/feed/"
+      "url": "https://jarroba.com/feed/",
+      "learn": true
     },
     {
       "id": "oscarblancarte",
       "name": "Oscar Blancarte",
       "category": "auto",
       "lang": "es",
-      "url": "https://www.oscarblancarteblog.com/feed/"
+      "url": "https://www.oscarblancarteblog.com/feed/",
+      "learn": true
     },
     {
       "id": "discoduroderoer",
       "name": "Disco Duro de Roer",
       "category": "auto",
       "lang": "es",
-      "url": "https://www.discoduroderoer.es/feed/"
+      "url": "https://www.discoduroderoer.es/feed/",
+      "learn": true
     },
     {
       "id": "genbeta-dev",
@@ -402,6 +410,145 @@
       "category": "security",
       "lang": "es",
       "url": "https://www.incibe.es/incibe-cert/blog/feed"
+    },
+    {
+      "id": "r-java",
+      "name": "r/java",
+      "type": "reddit",
+      "subreddit": "java",
+      "category": "java",
+      "lang": "en",
+      "always": true,
+      "minScore": 25,
+      "maxItems": 8
+    },
+    {
+      "id": "r-learnjava",
+      "name": "r/learnjava",
+      "type": "reddit",
+      "subreddit": "learnjava",
+      "category": "java",
+      "lang": "en",
+      "always": true,
+      "minScore": 5,
+      "maxItems": 8,
+      "learn": true
+    },
+    {
+      "id": "r-springboot",
+      "name": "r/SpringBoot",
+      "type": "reddit",
+      "subreddit": "SpringBoot",
+      "category": "java",
+      "lang": "en",
+      "always": true,
+      "minScore": 10,
+      "maxItems": 8
+    },
+    {
+      "id": "r-programacion",
+      "name": "r/programacion",
+      "type": "reddit",
+      "subreddit": "programacion",
+      "category": "auto",
+      "lang": "es",
+      "always": true,
+      "minScore": 2,
+      "maxItems": 8,
+      "period": "week"
+    },
+    {
+      "id": "r-linux",
+      "name": "r/linux",
+      "type": "reddit",
+      "subreddit": "linux",
+      "category": "linux",
+      "lang": "en",
+      "always": true,
+      "minScore": 150,
+      "maxItems": 8
+    },
+    {
+      "id": "r-linux4noobs",
+      "name": "r/linux4noobs",
+      "type": "reddit",
+      "subreddit": "linux4noobs",
+      "category": "linux",
+      "lang": "en",
+      "always": true,
+      "minScore": 15,
+      "maxItems": 8,
+      "learn": true
+    },
+    {
+      "id": "r-linuxadmin",
+      "name": "r/linuxadmin",
+      "type": "reddit",
+      "subreddit": "linuxadmin",
+      "category": "linux",
+      "lang": "en",
+      "always": true,
+      "minScore": 15,
+      "maxItems": 8,
+      "learn": true
+    },
+    {
+      "id": "r-linux_es",
+      "name": "r/linux_es",
+      "type": "reddit",
+      "subreddit": "linux_es",
+      "category": "linux",
+      "lang": "es",
+      "always": true,
+      "minScore": 2,
+      "maxItems": 8,
+      "period": "week"
+    },
+    {
+      "id": "r-netsec",
+      "name": "r/netsec",
+      "type": "reddit",
+      "subreddit": "netsec",
+      "category": "security",
+      "lang": "en",
+      "always": true,
+      "minScore": 30,
+      "maxItems": 8
+    },
+    {
+      "id": "r-cybersecurity",
+      "name": "r/cybersecurity",
+      "type": "reddit",
+      "subreddit": "cybersecurity",
+      "category": "security",
+      "lang": "en",
+      "always": true,
+      "minScore": 60,
+      "maxItems": 8
+    },
+    {
+      "id": "r-asknetsec",
+      "name": "r/AskNetsec",
+      "type": "reddit",
+      "subreddit": "AskNetsec",
+      "category": "security",
+      "lang": "en",
+      "always": true,
+      "minScore": 10,
+      "maxItems": 8,
+      "learn": true
+    },
+    {
+      "id": "r-ciberseguridad",
+      "name": "r/ciberseguridad",
+      "type": "reddit",
+      "subreddit": "ciberseguridad",
+      "category": "security",
+      "lang": "es",
+      "always": true,
+      "minScore": 2,
+      "maxItems": 8,
+      "period": "week"
     }
   ]
 }
