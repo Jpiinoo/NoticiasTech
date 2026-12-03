@@ -78,6 +78,15 @@ Si quieres añadir también las fuentes en inglés traducidas al español, puede
 
 Para cambiar el modelo, crea una **variable** (no un secreto) llamada `TRANSLATE_MODEL` en **Settings → Secrets and variables → Actions → Variables**. `TRANSLATE_MAX_PER_RUN` (120 por defecto) limita cuántas noticias se traducen en cada ejecución. Las que no entren se traducen en la siguiente.
 
+### IA: prompts, skills y guías
+
+La pestaña **IA** reúne material para aprender a usar la inteligencia artificial:
+
+- **Guías fijas**, arriba del todo: la guía de prompts en español (promptingguide.ai), Learn Prompting y las guías oficiales de Anthropic. Las de Anthropic son: cómo escribir prompts para Claude, el tutorial interactivo, Agent Skills, el repositorio de skills, Claude Code, Cookbooks, Claude Academy y el blog de ingeniería. La lista se cambia en `GUIDES`, en `public/app.js`.
+- **En español:** Xataka IA y Genbeta IA (solo guías, prompts y trucos, gracias a `"onlyLearn": true`), los vídeos de Dot CSV y Aprende Machine Learning.
+- **En inglés:** novedades de Claude Code, Simon Willison, One Useful Thing (Ethan Mollick), DEV (prompt engineering y Claude) y el blog de Hugging Face.
+- **Reddit** (si está activado): r/PromptEngineering, r/ClaudeAI, r/ClaudeCode y r/ChatGPTPromptGenius.
+
 ### Para aprender
 
 Cada noticia lleva su tiempo de lectura y, si es un tutorial, una guía o una explicación, la marca **Para aprender**. El filtro *Aprender* muestra solo esas. Se detectan por el título (tutorial, guía, cómo…, qué es, paso a paso, deep dive, explained…). Además, las fuentes con `"learn": true` en `feeds.json` cuentan siempre como para aprender. Son blogs que casi solo publican tutoriales, como Arquitectura Java, Jarroba o Bitix.
@@ -105,7 +114,8 @@ Sin esos secretos, los subreddits se ignoran y el resto sigue funcionando. Se le
 
 | Gesto / control | Acción |
 |---|---|
-| Pestañas inferiores | Hoy (todas las categorías), Java, Linux, Ciberseguridad, Guardados |
+| Pestañas inferiores | Hoy (todas las categorías), Java, Linux, Ciberseguridad, IA |
+| Marcador (arriba) | Guardados (vuelve a tocarlo para regresar) |
 | Tocar la pestaña activa | Volver arriba |
 | Deslizar hacia abajo | Actualizar |
 | Buscar | Filtra por título, resumen, fuente o CVE (ignora tildes) |

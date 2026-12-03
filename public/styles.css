@@ -23,6 +23,7 @@
   --java: #FF9500;
   --linux: #007AFF;
   --security: #FF3B30;
+  --ia: #AF52DE;
   --green: #34C759;
   --c: var(--tint);
 
@@ -58,6 +59,7 @@
     --java: #FF9F0A;
     --linux: #0A84FF;
     --security: #FF453A;
+    --ia: #BF5AF2;
     --green: #30D158;
   }
 }
@@ -78,12 +80,14 @@
   --java: #FF9F0A;
   --linux: #0A84FF;
   --security: #FF453A;
+  --ia: #BF5AF2;
   --green: #30D158;
 }
 
 .cat-java     { --c: var(--java); }
 .cat-linux    { --c: var(--linux); }
 .cat-security { --c: var(--security); }
+.cat-ia       { --c: var(--ia); }
 
 /* ------------------------------------------------------------------ base */
 
@@ -452,7 +456,29 @@ svg.i {
 .tabbar button svg.i { width: 24px; height: 24px; stroke-width: 1.7; }
 .tabbar button[aria-current="page"] { color: var(--tint); }
 .tabbar button[aria-current="page"] svg.i { stroke-width: 2.1; }
-.tabbar button[data-tab="saved"][aria-current="page"] svg.i { fill: currentColor; }
+#savedBtn.on svg.i { fill: currentColor; }
+
+/* Guías de la pestaña IA */
+.guide-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px var(--row-pad, 16px);
+  color: inherit; text-decoration: none;
+  box-shadow: inset 0 -0.5px 0 var(--sep);
+}
+.guide-row:active { background: var(--press); }
+.guide-row > svg.i { flex: none; width: 18px; height: 18px; color: var(--label-3); }
+.guide-text { flex: 1; min-width: 0; }
+.guide-title { display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 600; line-height: 1.25; }
+.guide-title .lang {
+  flex: none; padding: 0 4px; border-radius: 4px;
+  font-size: 10px; font-weight: 700; line-height: 15px;
+  color: var(--label-2); background: var(--fill);
+}
+.guide-desc { margin: 2px 0 0; font-size: 14px; line-height: 1.35; color: var(--label-2); }
+.guide-more {
+  display: block; width: 100%; padding: 13px 16px;
+  text-align: left; font-size: 16px; color: var(--tint);
+}
 
 /* ------------------------------------------------------------------ vista de lectura */
 

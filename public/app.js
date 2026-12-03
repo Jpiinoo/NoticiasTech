@@ -9,9 +9,25 @@
     java:     { label: 'Java' },
     linux:    { label: 'Linux' },
     security: { label: 'Ciberseguridad' },
+    ia:       { label: 'IA' },
     saved:    { label: 'Guardados' },
   };
-  const CAT_LABEL = { java: 'Java', linux: 'Linux', security: 'Ciberseguridad' };
+  const CAT_LABEL = { java: 'Java', linux: 'Linux', security: 'Ciberseguridad', ia: 'IA' };
+
+  // Guías fijas de la pestaña IA (enlaces comprobados)
+  const GUIDES = [
+    { title: 'Guía de ingeniería de prompts', desc: 'Técnicas de prompting explicadas paso a paso, con ejemplos.', url: 'https://www.promptingguide.ai/es', lang: 'es' },
+    { title: 'Learn Prompting', desc: 'Curso gratuito de prompts, desde lo básico hasta agentes.', url: 'https://learnprompting.org/es/docs/introduction', lang: 'es' },
+    { title: 'Cómo escribir prompts para Claude', desc: 'La guía oficial de Anthropic: claridad, ejemplos, XML, razonamiento.', url: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview', lang: 'en' },
+    { title: 'Tutorial interactivo de prompts', desc: 'Curso práctico de Anthropic en 9 capítulos, con ejercicios.', url: 'https://github.com/anthropics/prompt-eng-interactive-tutorial', lang: 'en' },
+    { title: 'Agent Skills: qué son y cómo crearlas', desc: 'Documentación oficial de las skills de Claude.', url: 'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview', lang: 'en' },
+    { title: 'Skills oficiales de Anthropic', desc: 'Repositorio con skills de ejemplo listas para leer y copiar.', url: 'https://github.com/anthropics/skills', lang: 'en' },
+    { title: 'Claude Code', desc: 'Documentación del asistente de programación de Claude.', url: 'https://code.claude.com/docs/en/overview', lang: 'en' },
+    { title: 'Claude Cookbooks', desc: 'Recetas de código para casos reales: RAG, agentes, herramientas…', url: 'https://github.com/anthropics/claude-cookbooks', lang: 'en' },
+    { title: 'Claude Academy', desc: 'Cursos gratuitos de Anthropic para aprender a usar Claude.', url: 'https://academy.claude.com/', lang: 'en' },
+    { title: 'Blog de ingeniería de Anthropic', desc: 'Artículos técnicos sobre agentes, contexto y herramientas.', url: 'https://www.anthropic.com/engineering', lang: 'en' },
+  ];
+  const GUIDES_PREVIEW = 4;
   const RELEASE_LABEL = { jdk: 'JDK', spring: 'Spring', kernel: 'Kernel' };
   const KEYS = { read: 'tn.read.v1', saved: 'tn.saved.v1', tab: 'tn.tab.v1' };
   const PAGE = 60;
@@ -26,6 +42,7 @@
     terminal: '<path d="m4 17 6-6-6-6"/><path d="M12 19h8"/>',
     shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
     shieldalert: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+    sparkles: '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
     bookmark: '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     xcircle: '<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>',
@@ -343,6 +360,37 @@
     );
   }
 
+  let guidesOpen = false;
+
+  function guidesBlock() {
+    if (state.tab !== 'ia' || state.query || state.source || !['all', 'learn'].includes(state.filter)) return null;
+    const wrap = el('div', { class: 'guides' });
+    wrap.append(el('h2', { class: 'day-header', text: 'Guías para aprender' }));
+    const group = el('section', { class: 'group' });
+    const shown = guidesOpen ? GUIDES : GUIDES.slice(0, GUIDES_PREVIEW);
+    for (const g of shown) {
+      const href = safeUrl(g.url);
+      if (!href) continue;
+      group.append(el('a', { class: 'guide-row', href, target: '_blank', rel: 'noopener noreferrer' },
+        el('div', { class: 'guide-text' },
+          el('div', { class: 'guide-title' },
+            el('span', { text: g.title }),
+            g.lang !== 'es' ? el('span', { class: 'lang', text: 'EN', title: 'En inglés' }) : null,
+          ),
+          el('p', { class: 'guide-desc', text: g.desc }),
+        ),
+        icon('arrowupright'),
+      ));
+    }
+    if (GUIDES.length > GUIDES_PREVIEW) {
+      const more = el('button', { type: 'button', class: 'guide-more', text: guidesOpen ? 'Ver menos' : `Ver las ${GUIDES.length} guías` });
+      more.addEventListener('click', () => { guidesOpen = !guidesOpen; render({ keepScroll: true }); });
+      group.append(more);
+    }
+    wrap.append(group);
+    return wrap;
+  }
+
   function appendPage() {
     const slice = state.visible.slice(state.rendered, state.rendered + PAGE);
     if (!slice.length) return;
@@ -400,6 +448,8 @@
     $('demoPill').hidden = !state.demo;
     document.title = state.tab === 'today' ? 'Tech News' : `${title} · Tech News`;
     document.documentElement.dataset.tab = state.tab;
+    $('savedBtn').classList.toggle('on', state.tab === 'saved');
+    $('savedBtn').setAttribute('aria-pressed', String(state.tab === 'saved'));
     for (const b of document.querySelectorAll('.tabbar button')) {
       if (b.dataset.tab === state.tab) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
@@ -432,6 +482,8 @@
 
     const n = state.visible.length;
 
+    const guides = guidesBlock();
+    if (guides) list.append(guides);
     if (!n) list.append(emptyState());
     else appendPage();
 
@@ -477,6 +529,7 @@
       return;
     }
     state.scroll[state.tab] = window.scrollY;
+    if (tab === 'saved' && state.tab !== 'saved') state.prevTab = state.tab;
     state.tab = tab;
     state.source = '';
     store.set(KEYS.tab, tab);
@@ -544,6 +597,7 @@
     if (state.filter === 'unread') render({ keepScroll: true });
   });
   $('refreshBtn').addEventListener('click', () => loadNews());
+  $('savedBtn').addEventListener('click', () => switchTab(state.tab === 'saved' ? (state.prevTab ?? 'today') : 'saved'));
 
   // ------------------------------------------------------------ clicks en tarjetas
 
@@ -619,7 +673,8 @@
     const a = $('readerLink');
     a.href = link ?? '#';
     const discussion = item.kind === 'discussion';
-    $('readerLinkLabel').textContent = discussion ? 'Ver conversación en Reddit' : `Leer en ${item.source}`;
+    const video = /^https:\/\/(?:www\.)?youtube\.com\//.test(item.url ?? '');
+    $('readerLinkLabel').textContent = discussion ? 'Ver conversación en Reddit' : video ? 'Ver el vídeo en YouTube' : `Leer en ${item.source}`;
     const ext = discussion ? safeUrl(item.link) : null;
     const extA = $('readerExternal');
     extA.hidden = !ext;

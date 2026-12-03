@@ -23,7 +23,7 @@ const USER_AGENT = 'Mozilla/5.0 (compatible; NoticiasTech/1.0; +https://github.c
 const CONCURRENCY = 6;
 const SUMMARY_LEN = 280;
 const CONTENT_LEN = 6000;
-const VALID_CATEGORIES = new Set(['java', 'linux', 'security', 'auto']);
+const VALID_CATEGORIES = new Set(['java', 'linux', 'security', 'ia', 'auto']);
 
 // ---------------------------------------------------------------- utilidades
 
@@ -188,8 +188,12 @@ function classify(text) {
 // Artículos para aprender: tutoriales, guías, explicaciones (español e inglés)
 const LEARN_RE = /\b(tutorial(?:es)?|gu[ií]as?|c[oó]mo (?:hacer|crear|usar|configurar|instalar|funciona|programar|empezar|proteger)|aprend(?:e|er|iendo)|introducci[oó]n|paso a paso|desde cero|qu[eé] es|explicad[oa]s?|explicaci[oó]n|buenas pr[aá]cticas|patr(?:[oó]n|ones) de dise[nñ]o|ejemplos? pr[aá]cticos?|curso|primeros pasos|trucos|consejos|entendiendo|todo lo que (?:debes|necesitas) saber|how to|how does|guide|explained|explainer|introduction|intro to|beginners?|learn(?:ing)?|deep[- ]dive|best practices|understanding|what is|tips|walkthrough|cheat ?sheet|step[- ]by[- ]step|from scratch|under the hood|lessons learned|eli5)\b/i;
 
-function isLearn(title, summary = '') {
-  return LEARN_RE.test(title) || LEARN_RE.test(summary.slice(0, 200));
+// En IA también cuentan los prompts, las skills y los flujos de trabajo
+const LEARN_IA_RE = /\b(prompts?|prompting|system prompt|plantillas?|skills?|agent skills|claude code|mcp|flujos? de trabajo|workflows?|casos de uso|use cases?|t[eé]cnicas?|techniques?|patterns?|patrones)\b/i;
+
+function isLearn(title, summary = '', category = '') {
+  if (LEARN_RE.test(title) || LEARN_RE.test(summary.slice(0, 200))) return true;
+  return category === 'ia' && LEARN_IA_RE.test(title);
 }
 
 // Minutos de lectura del texto disponible; "+" si el texto se recortó
@@ -270,7 +274,7 @@ function normalizeEntry(raw, kind, feed) {
   if (!title || !link) return null;
 
   const rawContent = text(raw['content:encoded']) || text(raw.content);
-  const rawSummary = text(raw.description) || text(raw.summary);
+  const rawSummary = text(raw.description) || text(raw.summary) || text(raw['media:group']?.['media:description']); // YouTube: descripción del vídeo
   const rawHtml = rawContent || rawSummary;
 
   let paragraphs = htmlToParagraphs(rawContent || rawSummary);
@@ -316,7 +320,7 @@ function normalizeEntry(raw, kind, feed) {
   }
   const release = detectRelease(feed, title, summarySource);
   if (release) item.release = release;
-  if (feed.learn || isLearn(title, summarySource)) item.learn = true;
+  if (feed.learn || isLearn(title, summarySource, category)) item.learn = true;
   const rt = readingTime(content);
   if (rt) Object.assign(item, { readMin: rt.min, readMore: rt.more || undefined });
   return item;
@@ -431,7 +435,7 @@ async function processReddit(feed, settings) {
     if (externalLink) item.link = externalLink;
     if (p.link_flair_text) item.flair = truncate(cleanTitle(p.link_flair_text), 30);
     if (category === 'security' && ALERT_RE.test(`${title} ${summaryText}`)) item.alert = true;
-    if (feed.learn || isLearn(title, summaryText)) item.learn = true;
+    if (feed.learn || isLearn(title, summaryText, category)) item.learn = true;
     const rt = readingTime(content);
     if (rt) Object.assign(item, { readMin: rt.min, readMore: rt.more || undefined });
     items.push(item);
@@ -472,12 +476,13 @@ async function processFeed(feed, settings) {
   const max = feed.maxItems ?? 25;
   // En los medios generales se revisan más entradas, porque solo se queda una parte
   return entries
-    .slice(0, feed.category === 'auto' ? 100 : max)
+    .slice(0, feed.category === 'auto' || feed.onlyLearn ? 100 : max)
     .map((e) => {
       try { return normalizeEntry(e, kind, feed); } catch { return null; }
     })
     .filter(Boolean)
     .filter((i) => !feed.onlyReleases || i.release) // p. ej. kernel.org: solo versiones principales
+    .filter((i) => !feed.onlyLearn || i.learn) // p. ej. medios de IA: solo guías, prompts y trucos
     .slice(0, max);
 }
 
@@ -610,7 +615,7 @@ async function main() {
     ...previous.filter((p) => feedById.has(p.sourceId)).map((p) => {
       const feed = feedById.get(p.sourceId);
       const out = { ...p, source: feed.name, category: feed.category === 'auto' ? p.category : feed.category, lang: p.lang ?? feed.lang ?? 'en' };
-      if (out.learn === undefined && (feed.learn || isLearn(out.originalTitle ?? out.title, out.summary ?? ''))) out.learn = true;
+      if (out.learn === undefined && (feed.learn || isLearn(out.originalTitle ?? out.title, out.summary ?? '', out.category))) out.learn = true;
       if (out.readMin === undefined) {
         const rt = readingTime(out.content);
         if (rt) Object.assign(out, { readMin: rt.min, readMore: rt.more || undefined });

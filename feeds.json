@@ -412,6 +412,99 @@
       "url": "https://www.incibe.es/incibe-cert/blog/feed"
     },
     {
+      "id": "xataka-ia",
+      "name": "Xataka IA",
+      "category": "ia",
+      "lang": "es",
+      "url": "https://www.xataka.com/tag/inteligencia-artificial/rss2.xml",
+      "onlyLearn": true,
+      "maxItems": 6
+    },
+    {
+      "id": "genbeta-ia",
+      "name": "Genbeta IA",
+      "category": "ia",
+      "lang": "es",
+      "url": "https://www.genbeta.com/tag/inteligencia-artificial/rss2.xml",
+      "onlyLearn": true,
+      "maxItems": 6
+    },
+    {
+      "id": "dotcsv",
+      "name": "Dot CSV (YouTube)",
+      "category": "ia",
+      "lang": "es",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCy5znSnfMsDwaLlROnZ7Qbg",
+      "learn": true,
+      "maxItems": 5
+    },
+    {
+      "id": "aprendeml",
+      "name": "Aprende Machine Learning",
+      "category": "ia",
+      "lang": "es",
+      "url": "https://www.aprendemachinelearning.com/feed/",
+      "learn": true,
+      "maxItems": 5
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code (novedades)",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://github.com/anthropics/claude-code/releases.atom",
+      "always": true,
+      "maxItems": 3
+    },
+    {
+      "id": "simonw",
+      "name": "Simon Willison",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://simonwillison.net/atom/everything/",
+      "always": true,
+      "maxItems": 10
+    },
+    {
+      "id": "mollick",
+      "name": "One Useful Thing (Ethan Mollick)",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://www.oneusefulthing.org/feed",
+      "always": true,
+      "learn": true,
+      "maxItems": 5
+    },
+    {
+      "id": "devto-prompts",
+      "name": "DEV · Prompt engineering",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://dev.to/feed/tag/promptengineering",
+      "always": true,
+      "learn": true,
+      "maxItems": 8
+    },
+    {
+      "id": "devto-claude",
+      "name": "DEV · Claude",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://dev.to/feed/tag/claude",
+      "always": true,
+      "maxItems": 8
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face Blog",
+      "category": "ia",
+      "lang": "en",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "always": true,
+      "learn": true,
+      "maxItems": 4
+    },
+    {
       "id": "r-java",
       "name": "r/java",
       "type": "reddit",
@@ -549,6 +642,52 @@
       "minScore": 2,
       "maxItems": 8,
       "period": "week"
+    },
+    {
+      "id": "r-promptengineering",
+      "name": "r/PromptEngineering",
+      "type": "reddit",
+      "subreddit": "PromptEngineering",
+      "category": "ia",
+      "lang": "en",
+      "always": true,
+      "minScore": 25,
+      "maxItems": 8,
+      "learn": true
+    },
+    {
+      "id": "r-claudeai",
+      "name": "r/ClaudeAI",
+      "type": "reddit",
+      "subreddit": "ClaudeAI",
+      "category": "ia",
+      "lang": "en",
+      "always": true,
+      "minScore": 150,
+      "maxItems": 8
+    },
+    {
+      "id": "r-claudecode",
+      "name": "r/ClaudeCode",
+      "type": "reddit",
+      "subreddit": "ClaudeCode",
+      "category": "ia",
+      "lang": "en",
+      "always": true,
+      "minScore": 40,
+      "maxItems": 8
+    },
+    {
+      "id": "r-chatgptpromptgenius",
+      "name": "r/ChatGPTPromptGenius",
+      "type": "reddit",
+      "subreddit": "ChatGPTPromptGenius",
+      "category": "ia",
+      "lang": "en",
+      "always": true,
+      "minScore": 40,
+      "maxItems": 8,
+      "learn": true
     }
   ]
 }

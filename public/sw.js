@@ -1,5 +1,5 @@
 /* Service worker: app y news.json "network-first" (copia guardada solo sin conexión) + caché de imágenes limitada. */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = `shell-${VERSION}`;
 const DATA_CACHE = 'data';
 const IMG_CACHE = 'img';
